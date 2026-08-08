@@ -1,8 +1,8 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Sparkles, Maximize2, X } from 'lucide-react';
+import { Sparkles, Maximize2, X, ChevronLeft, ChevronRight } from 'lucide-react';
 
 interface GalleryItem {
   id: string;
@@ -14,6 +14,8 @@ interface GalleryItem {
 export const Gallery: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [lightboxImage, setLightboxImage] = useState<GalleryItem | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const categories = [
     'All',
@@ -81,12 +83,42 @@ export const Gallery: React.FC = () => {
     ? galleryItems
     : galleryItems.filter((item) => item.category === activeCategory);
 
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const { scrollLeft, offsetWidth } = scrollRef.current;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const cardWidth = cardEl ? cardEl.offsetWidth + 16 : offsetWidth * 0.85;
+    const index = Math.round(scrollLeft / cardWidth);
+    setActiveSlide(Math.min(Math.max(0, index), filteredItems.length - 1));
+  };
+
+  const scrollPrev = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 300;
+    scrollRef.current.scrollBy({ left: -step, behavior: 'smooth' });
+  };
+
+  const scrollNext = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 300;
+    scrollRef.current.scrollBy({ left: step, behavior: 'smooth' });
+  };
+
+  const scrollToIndex = (index: number) => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 300;
+    scrollRef.current.scrollTo({ left: index * step, behavior: 'smooth' });
+  };
+
   return (
-    <section id="gallery" className="py-16 sm:py-24 bg-[#0B0910] relative">
+    <section id="gallery" className="py-16 sm:py-24 bg-[#0B0910] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/5 border border-[#A56ABD]/30 text-[10px] sm:text-xs font-bold text-[#A56ABD] uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Visual Experience</span>
@@ -103,32 +135,62 @@ export const Gallery: React.FC = () => {
             {categories.map((cat) => (
               <button
                 key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all ${activeCategory === cat
-                  ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
-                  : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
-                  }`}
+                onClick={() => {
+                  setActiveCategory(cat);
+                  setActiveSlide(0);
+                  if (scrollRef.current) scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
+                }}
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all ${
+                  activeCategory === cat
+                    ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
+                    : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
+                }`}
               >
                 {cat}
               </button>
             ))}
           </div>
+
+          {/* Mobile/Tablet Swipe Hint & Arrows */}
+          <div className="lg:hidden flex items-center justify-between pt-3 px-1">
+            <span className="text-[11px] text-[#E7DBEF]/60 font-medium">Swipe to browse photos</span>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={scrollPrev}
+                className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                aria-label="Previous Photo"
+              >
+                <ChevronLeft className="w-4 h-4 text-[#A56ABD]" />
+              </button>
+              <button
+                onClick={scrollNext}
+                className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                aria-label="Next Photo"
+              >
+                <ChevronRight className="w-4 h-4 text-[#A56ABD]" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* Gallery Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+        {/* Gallery Grid: Responsive Carousel on Mobile/Tablet (< 1024px), Desktop Unchanged (>= 1024px) */}
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="flex lg:grid lg:grid-cols-4 gap-4 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 py-2"
+        >
           {filteredItems.map((item) => (
             <div
               key={item.id}
               onClick={() => setLightboxImage(item)}
-              className="relative h-56 sm:h-64 rounded-3xl overflow-hidden glass-card border border-white/10 group cursor-pointer"
+              className="w-[84vw] max-w-[320px] sm:w-[46vw] sm:max-w-[360px] md:w-[44vw] md:max-w-[380px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:shrink relative h-56 sm:h-64 rounded-3xl overflow-hidden glass-card border border-white/10 group cursor-pointer"
             >
               <Image
                 src={item.image}
                 alt={item.title}
                 fill
                 className="object-cover group-hover:scale-110 transition-transform duration-700"
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 25vw"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#0B0910] via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
 
@@ -148,34 +210,59 @@ export const Gallery: React.FC = () => {
           ))}
         </div>
 
+        {/* Mobile & Tablet Pagination Dots */}
+        {filteredItems.length > 1 && (
+          <div className="lg:hidden flex items-center justify-center gap-1.5 pt-4">
+            {filteredItems.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => scrollToIndex(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeSlide === idx 
+                    ? 'w-6 bg-[#A56ABD]' 
+                    : 'w-1.5 bg-white/20 hover:bg-white/40'
+                }`}
+                aria-label={`Go to photo ${idx + 1}`}
+              />
+            ))}
+          </div>
+        )}
+
       </div>
 
       {/* Lightbox Modal */}
       {lightboxImage && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/90 backdrop-blur-xl">
-          <button
-            onClick={() => setLightboxImage(null)}
-            className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 sm:p-3 rounded-full bg-white/10 hover:bg-white/20 text-white z-50"
-            aria-label="Close image lightbox"
-          >
-            <X className="w-5 h-5 sm:w-6 sm:h-6" />
-          </button>
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+          <div className="relative max-w-4xl w-full bg-[#0B0910] border border-white/20 rounded-3xl overflow-hidden shadow-2xl">
+            <button
+              onClick={() => setLightboxImage(null)}
+              className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white z-10"
+              aria-label="Close Lightbox"
+            >
+              <X className="w-6 h-6" />
+            </button>
 
-          <div className="relative w-full max-w-4xl h-[55vh] xs:h-[65vh] sm:h-[75vh] rounded-3xl overflow-hidden border border-white/20">
-            <Image
-              src={lightboxImage.image}
-              alt={lightboxImage.title}
-              fill
-              className="object-contain"
-              sizes="(max-width: 1024px) 100vw, 1200px"
-            />
-            <div className="absolute bottom-0 left-0 right-0 p-4 sm:p-6 bg-gradient-to-t from-[#0B0910] via-[#0B0910]/80 to-transparent text-center">
-              <span className="text-[10px] sm:text-xs font-bold text-[#A56ABD] uppercase tracking-wider block">
-                {lightboxImage.category}
-              </span>
-              <h3 className="font-heading font-extrabold text-base sm:text-xl md:text-2xl text-white mt-1">
-                {lightboxImage.title}
-              </h3>
+            <div className="relative h-[300px] xs:h-[400px] sm:h-[500px] w-full">
+              <Image
+                src={lightboxImage.image}
+                alt={lightboxImage.title}
+                fill
+                className="object-contain"
+                sizes="(max-width: 1024px) 100vw, 900px"
+              />
+            </div>
+
+            <div className="p-4 sm:p-6 bg-white/5 border-t border-white/10 flex items-center justify-between">
+              <div>
+                <span className="text-[10px] sm:text-xs font-bold uppercase text-[#A56ABD] tracking-wider block">
+                  {lightboxImage.category}
+                </span>
+                <h3 className="font-heading font-bold text-sm sm:text-lg text-white">
+                  {lightboxImage.title}
+                </h3>
+              </div>
+
+              <span className="text-xs text-[#E7DBEF]/60 font-medium">Absolute Fitness Gallery</span>
             </div>
           </div>
         </div>
@@ -183,4 +270,3 @@ export const Gallery: React.FC = () => {
     </section>
   );
 };
-

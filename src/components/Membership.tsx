@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { useAppStore } from '@/store/useAppStore';
-import { Check, Sparkles, Crown, Zap, ShieldCheck } from 'lucide-react';
+import { Check, Sparkles, Crown, Zap, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Membership: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
+  const [activeSlide, setActiveSlide] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const { openAuth } = useAppStore();
 
   const plans = [
@@ -59,6 +61,36 @@ export const Membership: React.FC = () => {
     },
   ];
 
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const { scrollLeft, offsetWidth } = scrollRef.current;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const cardWidth = cardEl ? cardEl.offsetWidth + 16 : offsetWidth * 0.85;
+    const index = Math.round(scrollLeft / cardWidth);
+    setActiveSlide(Math.min(Math.max(0, index), plans.length - 1));
+  };
+
+  const scrollPrev = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 320;
+    scrollRef.current.scrollBy({ left: -step, behavior: 'smooth' });
+  };
+
+  const scrollNext = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 320;
+    scrollRef.current.scrollBy({ left: step, behavior: 'smooth' });
+  };
+
+  const scrollToIndex = (index: number) => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 320;
+    scrollRef.current.scrollTo({ left: index * step, behavior: 'smooth' });
+  };
+
   return (
     <section id="membership" className="py-16 sm:py-24 bg-[#0B0910] relative overflow-hidden">
       {/* Background Lighting */}
@@ -67,7 +99,7 @@ export const Membership: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/5 border border-[#A56ABD]/30 text-[10px] sm:text-xs font-bold text-[#A56ABD] uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Invest In Yourself</span>
@@ -107,19 +139,44 @@ export const Membership: React.FC = () => {
               </button>
             </div>
           </div>
+
+          {/* Mobile/Tablet Swipe Hint & Arrows */}
+          <div className="lg:hidden flex items-center justify-between pt-3 px-1">
+            <span className="text-[11px] text-[#E7DBEF]/60 font-medium">Swipe to compare plans</span>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={scrollPrev}
+                className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                aria-label="Previous Plan"
+              >
+                <ChevronLeft className="w-4 h-4 text-[#A56ABD]" />
+              </button>
+              <button
+                onClick={scrollNext}
+                className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                aria-label="Next Plan"
+              >
+                <ChevronRight className="w-4 h-4 text-[#A56ABD]" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* 3 Pricing Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch pt-2 sm:pt-4">
+        {/* 3 Pricing Cards: Responsive Carousel on Mobile/Tablet (< 1024px), Desktop Unchanged (>= 1024px) */}
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="flex lg:grid lg:grid-cols-3 gap-6 lg:gap-8 items-stretch overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 py-4"
+        >
           {plans.map((plan) => {
             const price = billingCycle === 'monthly' ? plan.monthlyPrice : plan.yearlyPrice;
 
             return (
               <div
                 key={plan.id}
-                className={`relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
+                className={`w-[86vw] max-w-[340px] md:w-[46vw] md:max-w-[380px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:shrink relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
                   plan.popular
-                    ? 'bg-gradient-to-b from-[#6E3482]/40 via-[#49225B]/30 to-[#0B0910] border-2 border-[#A56ABD] glow-purple md:scale-105 z-20 my-2 md:my-0'
+                    ? 'bg-gradient-to-b from-[#6E3482]/40 via-[#49225B]/30 to-[#0B0910] border-2 border-[#A56ABD] glow-purple lg:scale-105 z-20 my-2 lg:my-0'
                     : 'glass-card-hover border border-white/15'
                 }`}
               >
@@ -148,42 +205,61 @@ export const Membership: React.FC = () => {
                   </div>
 
                   {/* Features List */}
-                  <div className="space-y-3 pt-4 border-t border-white/10">
-                    <span className="text-xs font-bold uppercase tracking-wider text-[#E7DBEF]/60">Included Features</span>
-                    <ul className="space-y-2.5">
-                      {plan.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-2.5 text-xs text-[#E7DBEF]">
-                          <div className="p-0.5 rounded-full bg-[#A56ABD]/20 text-[#A56ABD] shrink-0 mt-0.5">
-                            <Check className="w-3.5 h-3.5" />
-                          </div>
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                  <ul className="space-y-3 pt-4 border-t border-white/10">
+                    {plan.features.map((feat, idx) => (
+                      <li key={idx} className="flex items-start gap-2.5 text-xs text-[#E7DBEF]/90">
+                        <div className="p-0.5 rounded-full bg-[#A56ABD]/20 text-[#A56ABD] shrink-0 mt-0.5">
+                          <Check className="w-3.5 h-3.5" />
+                        </div>
+                        <span className="leading-relaxed">{feat}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
 
-                {/* Join CTA */}
-                <div className="pt-6 sm:pt-8">
+                {/* Select Tier Button */}
+                <div className="pt-6 sm:pt-8 mt-4 border-t border-white/10">
                   <button
                     onClick={() => openAuth('signup', 'member')}
-                    className={`w-full py-3.5 sm:py-4 text-xs font-extrabold uppercase tracking-wider rounded-2xl transition-all ${
+                    className={`w-full py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
                       plan.popular
                         ? 'gradient-purple-btn text-white glow-purple'
                         : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'
                     }`}
                   >
-                    Join {plan.name}
+                    <span>Select {plan.name}</span>
                   </button>
                 </div>
-
               </div>
             );
           })}
+        </div>
+
+        {/* Mobile & Tablet Pagination Dots */}
+        <div className="lg:hidden flex items-center justify-center gap-2 pt-4">
+          {plans.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => scrollToIndex(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                activeSlide === idx 
+                  ? 'w-7 bg-[#A56ABD]' 
+                  : 'w-2 bg-white/20 hover:bg-white/40'
+              }`}
+              aria-label={`Go to plan ${idx + 1}`}
+            />
+          ))}
+        </div>
+
+        {/* Bottom Trust Badge */}
+        <div className="mt-12 sm:mt-16 text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-[#E7DBEF]/80">
+            <ShieldCheck className="w-4 h-4 text-emerald-400" />
+            <span>30-Day Money-Back Satisfaction Guarantee • Pause or cancel anytime</span>
+          </div>
         </div>
 
       </div>
     </section>
   );
 };
-

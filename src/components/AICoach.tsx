@@ -80,8 +80,8 @@ export const AICoach: React.FC = () => {
           </p>
         </div>
 
-        {/* Feature Check Grid */}
-        <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-2.5 sm:gap-3 mb-10 sm:mb-12">
+        {/* Feature Check Grid: Responsive Ribbon on Mobile/Tablet (< 1024px), Desktop Grid (>= 1024px) */}
+        <div className="flex lg:grid lg:grid-cols-7 gap-2.5 sm:gap-3 mb-10 sm:mb-12 overflow-x-auto no-scrollbar snap-x snap-mandatory -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 py-1">
           {[
             'AI Workout Generator',
             'AI Diet Planner',
@@ -91,7 +91,7 @@ export const AICoach: React.FC = () => {
             'Water Intake Reminder',
             'Workout Suggestions',
           ].map((feat, idx) => (
-            <div key={idx} className="glass-card p-2.5 sm:p-3 rounded-xl flex items-center gap-2 border border-white/10 text-xs font-semibold text-[#E7DBEF]">
+            <div key={idx} className="shrink-0 snap-center min-w-[170px] lg:min-w-0 glass-card p-2.5 sm:p-3 rounded-xl flex items-center gap-2 border border-white/10 text-xs font-semibold text-[#E7DBEF]">
               <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A56ABD] shrink-0" />
               <span className="truncate">{feat}</span>
             </div>
@@ -152,10 +152,10 @@ export const AICoach: React.FC = () => {
           <div className="lg:col-span-7 glass-card p-5 sm:p-8 rounded-3xl border border-white/15 flex flex-col justify-between">
 
             {/* Tool Selection Tabs */}
-            <div className="flex flex-wrap gap-1.5 sm:gap-2 pb-5 sm:pb-6 border-b border-white/10">
+            <div className="flex overflow-x-auto no-scrollbar snap-x gap-1.5 sm:gap-2 pb-5 sm:pb-6 border-b border-white/10 -mx-2 px-2 sm:mx-0 sm:px-0">
               <button
                 onClick={() => setActiveTab('bmi')}
-                className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'bmi'
+                className={`shrink-0 snap-center px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'bmi'
                   ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
                   : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
                   }`}
@@ -166,7 +166,7 @@ export const AICoach: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('calories')}
-                className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'calories'
+                className={`shrink-0 snap-center px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'calories'
                   ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
                   : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
                   }`}
@@ -177,7 +177,7 @@ export const AICoach: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('workout')}
-                className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'workout'
+                className={`shrink-0 snap-center px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'workout'
                   ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
                   : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
                   }`}
@@ -188,7 +188,7 @@ export const AICoach: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('diet')}
-                className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'diet'
+                className={`shrink-0 snap-center px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'diet'
                   ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
                   : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
                   }`}
@@ -199,7 +199,7 @@ export const AICoach: React.FC = () => {
 
               <button
                 onClick={() => setActiveTab('water')}
-                className={`px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'water'
+                className={`shrink-0 snap-center px-3 sm:px-4 py-2 text-[11px] sm:text-xs font-bold rounded-xl transition-all flex items-center gap-1.5 ${activeTab === 'water'
                   ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
                   : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
                   }`}

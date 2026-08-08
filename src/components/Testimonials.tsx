@@ -1,11 +1,13 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
-import { Star, Sparkles, ChevronDown, ChevronUp, Quote } from 'lucide-react';
+import { Star, Sparkles, ChevronDown, ChevronUp, Quote, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Testimonials: React.FC = () => {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
   const reviews = [
     {
@@ -54,13 +56,43 @@ export const Testimonials: React.FC = () => {
     },
   ];
 
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const { scrollLeft, offsetWidth } = scrollRef.current;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const cardWidth = cardEl ? cardEl.offsetWidth + 16 : offsetWidth * 0.85;
+    const index = Math.round(scrollLeft / cardWidth);
+    setActiveSlide(Math.min(Math.max(0, index), reviews.length - 1));
+  };
+
+  const scrollPrev = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 320;
+    scrollRef.current.scrollBy({ left: -step, behavior: 'smooth' });
+  };
+
+  const scrollNext = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 320;
+    scrollRef.current.scrollBy({ left: step, behavior: 'smooth' });
+  };
+
+  const scrollToIndex = (index: number) => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 320;
+    scrollRef.current.scrollTo({ left: index * step, behavior: 'smooth' });
+  };
+
   return (
-    <section className="py-16 sm:py-24 bg-[#0B0910] relative">
+    <section className="py-16 sm:py-24 bg-[#0B0910] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
 
         {/* TESTIMONIALS SECTION */}
         <div>
-          <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-8 sm:mb-14">
             <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/5 border border-[#A56ABD]/30 text-[10px] sm:text-xs font-bold text-[#A56ABD] uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Real Transformations</span>
@@ -71,13 +103,39 @@ export const Testimonials: React.FC = () => {
             <p className="text-xs sm:text-sm md:text-base text-[#E7DBEF]/80 max-w-2xl mx-auto">
               Hear directly from athletes who transformed their physiques at Absolute Fitness.
             </p>
+
+            {/* Mobile/Tablet Controls */}
+            <div className="lg:hidden flex items-center justify-between pt-2 px-1">
+              <span className="text-[11px] text-[#E7DBEF]/60 font-medium">Swipe to read stories</span>
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={scrollPrev}
+                  className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                  aria-label="Previous Testimonial"
+                >
+                  <ChevronLeft className="w-4 h-4 text-[#A56ABD]" />
+                </button>
+                <button
+                  onClick={scrollNext}
+                  className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                  aria-label="Next Testimonial"
+                >
+                  <ChevronRight className="w-4 h-4 text-[#A56ABD]" />
+                </button>
+              </div>
+            </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          {/* Testimonial Cards: Responsive Carousel on Mobile/Tablet (< 1024px), Desktop Unchanged (>= 1024px) */}
+          <div
+            ref={scrollRef}
+            onScroll={handleScroll}
+            className="flex lg:grid lg:grid-cols-3 gap-6 sm:gap-8 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 py-2"
+          >
             {reviews.map((rev, i) => (
               <div
                 key={i}
-                className="glass-card-hover p-6 sm:p-8 rounded-3xl border border-white/15 flex flex-col justify-between space-y-5 sm:space-y-6 relative"
+                className="w-[86vw] max-w-[340px] md:w-[46vw] md:max-w-[380px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:shrink glass-card-hover p-6 sm:p-8 rounded-3xl border border-white/15 flex flex-col justify-between space-y-5 sm:space-y-6 relative"
               >
                 <Quote className="w-8 h-8 sm:w-10 sm:h-10 text-[#6E3482]/40 absolute top-5 right-5 sm:top-6 sm:right-6" />
 
@@ -108,6 +166,22 @@ export const Testimonials: React.FC = () => {
                   </div>
                 </div>
               </div>
+            ))}
+          </div>
+
+          {/* Mobile & Tablet Pagination Dots */}
+          <div className="lg:hidden flex items-center justify-center gap-1.5 pt-4">
+            {reviews.map((_, idx) => (
+              <button
+                key={idx}
+                onClick={() => scrollToIndex(idx)}
+                className={`h-1.5 rounded-full transition-all duration-300 ${
+                  activeSlide === idx 
+                    ? 'w-6 bg-[#A56ABD]' 
+                    : 'w-1.5 bg-white/20 hover:bg-white/40'
+                }`}
+                aria-label={`Go to review ${idx + 1}`}
+              />
             ))}
           </div>
         </div>
@@ -157,4 +231,3 @@ export const Testimonials: React.FC = () => {
     </section>
   );
 };
-

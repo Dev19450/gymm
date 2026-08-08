@@ -1,9 +1,9 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import Image from 'next/image';
 import { useAppStore } from '@/store/useAppStore';
-import { Flame, Clock, Dumbbell, Sparkles, X, ChevronRight } from 'lucide-react';
+import { Flame, Clock, Dumbbell, Sparkles, X, ChevronRight, ChevronLeft } from 'lucide-react';
 
 interface Program {
   id: string;
@@ -18,6 +18,8 @@ interface Program {
 
 export const Programs: React.FC = () => {
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const scrollRef = useRef<HTMLDivElement>(null);
   const { openAuth } = useAppStore();
 
   const programs: Program[] = [
@@ -123,12 +125,42 @@ export const Programs: React.FC = () => {
     },
   ];
 
+  const handleScroll = () => {
+    if (!scrollRef.current) return;
+    const { scrollLeft, offsetWidth } = scrollRef.current;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const cardWidth = cardEl ? cardEl.offsetWidth + 16 : offsetWidth * 0.8;
+    const index = Math.round(scrollLeft / cardWidth);
+    setActiveSlide(Math.min(Math.max(0, index), programs.length - 1));
+  };
+
+  const scrollPrev = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 300;
+    scrollRef.current.scrollBy({ left: -step, behavior: 'smooth' });
+  };
+
+  const scrollNext = () => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 300;
+    scrollRef.current.scrollBy({ left: step, behavior: 'smooth' });
+  };
+
+  const scrollToIndex = (index: number) => {
+    if (!scrollRef.current) return;
+    const cardEl = scrollRef.current.firstElementChild as HTMLElement | null;
+    const step = cardEl ? cardEl.offsetWidth + 16 : 300;
+    scrollRef.current.scrollTo({ left: index * step, behavior: 'smooth' });
+  };
+
   return (
-    <section id="programs" className="py-16 sm:py-24 bg-[#0B0910] relative">
+    <section id="programs" className="py-16 sm:py-24 bg-[#0B0910] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-12 sm:mb-16">
+        <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/5 border border-[#A56ABD]/30 text-[10px] sm:text-xs font-bold text-[#A56ABD] uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>World-Class Curriculum</span>
@@ -139,15 +171,40 @@ export const Programs: React.FC = () => {
           <p className="text-xs sm:text-sm md:text-base text-[#E7DBEF]/80 max-w-2xl mx-auto">
             Tailored disciplines engineered to elevate strength, endurance, and physical aesthetics.
           </p>
+
+          {/* Mobile/Tablet Swipe Hint & Arrows */}
+          <div className="lg:hidden flex items-center justify-between pt-2 px-1">
+            <span className="text-[11px] text-[#E7DBEF]/60 font-medium">Swipe to explore ({programs.length} programs)</span>
+            <div className="flex items-center gap-1.5">
+              <button
+                onClick={scrollPrev}
+                className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                aria-label="Previous Program"
+              >
+                <ChevronLeft className="w-4 h-4 text-[#A56ABD]" />
+              </button>
+              <button
+                onClick={scrollNext}
+                className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
+                aria-label="Next Program"
+              >
+                <ChevronRight className="w-4 h-4 text-[#A56ABD]" />
+              </button>
+            </div>
+          </div>
         </div>
 
-        {/* 10 Programs Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6">
+        {/* 10 Programs: Responsive Carousel on Mobile/Tablet (< 1024px), Unchanged Grid on Desktop (>= 1024px) */}
+        <div
+          ref={scrollRef}
+          onScroll={handleScroll}
+          className="flex lg:grid lg:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6 overflow-x-auto lg:overflow-visible snap-x snap-mandatory scroll-smooth no-scrollbar -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 py-2"
+        >
           {programs.map((prog) => (
             <div
               key={prog.id}
               onClick={() => setSelectedProgram(prog)}
-              className="glass-card-hover group cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between border border-white/10"
+              className="w-[82vw] max-w-[300px] sm:w-[44vw] sm:max-w-[340px] md:w-[42vw] md:max-w-[360px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:shrink glass-card-hover group cursor-pointer rounded-2xl overflow-hidden flex flex-col justify-between border border-white/10"
             >
               {/* Image Container */}
               <div className="relative h-44 sm:h-48 w-full overflow-hidden">
@@ -156,7 +213,7 @@ export const Programs: React.FC = () => {
                   alt={prog.title}
                   fill
                   className="object-cover group-hover:scale-110 transition-transform duration-700"
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 33vw, 20vw"
+                  sizes="(max-width: 640px) 85vw, (max-width: 1024px) 45vw, 20vw"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0910] via-transparent to-transparent opacity-90" />
                 <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#0B0910]/85 backdrop-blur-md border border-white/15 text-[10px] font-bold text-[#A56ABD]">
@@ -187,6 +244,22 @@ export const Programs: React.FC = () => {
                 </div>
               </div>
             </div>
+          ))}
+        </div>
+
+        {/* Mobile & Tablet Pagination Indicator Dots */}
+        <div className="lg:hidden flex items-center justify-center gap-1.5 pt-4">
+          {programs.map((_, idx) => (
+            <button
+              key={idx}
+              onClick={() => scrollToIndex(idx)}
+              className={`h-1.5 rounded-full transition-all duration-300 ${
+                activeSlide === idx 
+                  ? 'w-6 bg-[#A56ABD]' 
+                  : 'w-1.5 bg-white/20 hover:bg-white/40'
+              }`}
+              aria-label={`Go to program ${idx + 1}`}
+            />
           ))}
         </div>
 
@@ -273,4 +346,3 @@ export const Programs: React.FC = () => {
     </section>
   );
 };
-
