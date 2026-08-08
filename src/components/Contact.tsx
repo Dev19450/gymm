@@ -2,8 +2,8 @@
 
 import React, { useState } from 'react';
 import Image from 'next/image';
-import { 
-  Phone, Mail, MapPin, Clock, Send, MessageCircle, Camera, CheckCircle2, 
+import {
+  Phone, Mail, MapPin, Clock, Send, MessageCircle, Camera, CheckCircle2,
   Sparkles, AlertCircle, ArrowRight, ShieldCheck, Dumbbell, Award, HelpCircle
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -17,12 +17,12 @@ interface SubmittedInquiry {
 }
 
 export const Contact: React.FC = () => {
-  const [formState, setFormState] = useState({ 
-    name: '', 
-    email: '', 
-    phone: '', 
+  const [formState, setFormState] = useState({
+    name: '',
+    email: '',
+    phone: '',
     message: '',
-    interest: 'VIP Black Diamond' 
+    interest: 'VIP Black Diamond'
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedInquiry, setSubmittedInquiry] = useState<SubmittedInquiry | null>(null);
@@ -59,9 +59,9 @@ export const Contact: React.FC = () => {
           email: formState.email,
           phone: formState.phone,
           interest: formState.interest,
-          date: new Date().toLocaleDateString('en-US', { 
-            month: 'short', 
-            day: 'numeric', 
+          date: new Date().toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
             year: 'numeric',
             hour: '2-digit',
             minute: '2-digit'
@@ -239,11 +239,11 @@ export const Contact: React.FC = () => {
               <ul className="space-y-1.5 text-xs text-[#E7DBEF]/80">
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
-                  <span>Complimentary 1-Day VIP Access Pass</span>
+                  <span>Complimentary 1-Day Access Pass</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
-                  <span>Free 1-on-1 Fitness Assessment & Body Composition Scan</span>
+                  <span>Free Fitness Assessment & Body Composition Scan</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
@@ -256,7 +256,7 @@ export const Contact: React.FC = () => {
 
           {/* Right Column: Direct Message Form / Success Confirmation */}
           <div className="lg:col-span-7 glass-card p-6 sm:p-8 rounded-3xl border border-white/15 relative glow-purple-sm">
-            
+
             <div className="mb-6 sm:mb-8">
               <h3 className="font-heading font-extrabold text-xl sm:text-2xl text-white">Send Us a Direct Message</h3>
               <p className="text-xs sm:text-sm text-[#E7DBEF]/70 mt-1">
@@ -269,7 +269,7 @@ export const Contact: React.FC = () => {
                 <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center mx-auto glow-purple-sm">
                   <CheckCircle2 className="w-9 h-9" />
                 </div>
-                
+
                 <div className="space-y-1.5">
                   <span className="text-[11px] font-mono text-emerald-400 font-bold uppercase tracking-wider">
                     Inquiry Confirmed
@@ -326,7 +326,7 @@ export const Contact: React.FC = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-5">
-                
+
                 {errorMessage && (
                   <div className="p-3.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-xs text-rose-300 flex items-center gap-2.5">
                     <AlertCircle className="w-4 h-4 shrink-0" />
@@ -464,13 +464,24 @@ export const Contact: React.FC = () => {
 
           {/* Brand Info */}
           <div className="space-y-3 sm:space-y-4">
-            <div className="flex items-center gap-2.5 sm:gap-3">
-              <div className="relative w-8 h-8 rounded-lg overflow-hidden border border-[#A56ABD] shrink-0">
-                <Image src="/images/logo.jpg" alt="Absolute Fitness Logo" fill className="object-cover" sizes="32px" />
+            <div className="flex items-center gap-3">
+              <div className="relative w-12 h-12 flex items-center justify-center shrink-0">
+                <Image
+                  src="/images/logo2.png"
+                  alt="Absolute Fitness Logo"
+                  fill
+                  className="object-contain drop-shadow-[0_0_15px_rgba(168,85,247,0.4)]"
+                  sizes="48px"
+                />
               </div>
-              <span className="font-heading font-extrabold text-base sm:text-lg text-white">
-                ABSOLUTE <span className="text-[#A56ABD]">FITNESS</span>
-              </span>
+              <div className="flex flex-col">
+                <span className="font-heading font-extrabold text-base sm:text-lg text-white">
+                  ABSOLUTE <span className="text-[#A855F7]">FITNESS</span>
+                </span>
+                <span className="text-[8px] uppercase tracking-widest text-[#E7DBEF]/60 font-semibold leading-none">
+                  Premium Athletic Club
+                </span>
+              </div>
             </div>
             <p className="text-xs text-[#E7DBEF]/70 leading-relaxed">
               The premier athletic club engineered for high performance, luxury recovery, and results-driven training in New Ranip, Ahmedabad.
@@ -521,7 +532,6 @@ export const Contact: React.FC = () => {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 sm:mt-12 pt-4 sm:pt-6 border-t border-white/5 flex flex-col sm:flex-row justify-between items-center gap-2 text-[10px] sm:text-[11px] text-[#E7DBEF]/50 text-center sm:text-left">
           <span>© 2026 Absolute Fitness Gym. All rights reserved.</span>
-          <span>Designed with Nike × Gymshark × Apple Aesthetics</span>
         </div>
       </footer>
     </section>

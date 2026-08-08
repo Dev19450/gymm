@@ -20,7 +20,6 @@ export const Programs: React.FC = () => {
   const [selectedProgram, setSelectedProgram] = useState<Program | null>(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { openAuth } = useAppStore();
 
   const programs: Program[] = [
     {
@@ -327,17 +326,15 @@ export const Programs: React.FC = () => {
             </div>
 
             <div className="pt-1 sm:pt-2">
-              <button
-                onClick={() => {
-                  setSelectedProgram(null);
-                  openAuth('signup', 'member');
-                }}
+              <a
+                href="#contact"
+                onClick={() => setSelectedProgram(null)}
                 className="w-full gradient-purple-btn py-3 sm:py-3.5 text-xs font-bold text-white rounded-xl glow-purple flex items-center justify-center gap-2"
               >
                 <Dumbbell className="w-4 h-4" />
                 <span>Start This Program</span>
                 <ChevronRight className="w-4 h-4" />
-              </button>
+              </a>
             </div>
 
           </div>

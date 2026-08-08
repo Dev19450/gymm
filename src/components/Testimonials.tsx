@@ -48,7 +48,7 @@ export const Testimonials: React.FC = () => {
     },
     {
       q: 'Can I pause or cancel my membership at any time?',
-      a: 'Yes, we offer zero-hassle membership management. You can freeze your account for up to 3 months or cancel anytime directly inside your Member Dashboard.',
+      a: 'Yes, we offer zero-hassle membership management. You can freeze your account for up to 3 months or cancel anytime directly online or through our front desk concierge.',
     },
     {
       q: 'Do you offer guest passes?',

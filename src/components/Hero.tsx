@@ -2,18 +2,92 @@
 
 import React from 'react';
 import Image from 'next/image';
-import { useAppStore } from '@/store/useAppStore';
 import { Dumbbell, Sparkles, ChevronRight, Star, Users, Award, Shield } from 'lucide-react';
 
 export const Hero: React.FC = () => {
-  const { openAuth } = useAppStore();
-
   return (
-    <section id="hero" className="relative min-h-screen pt-28 sm:pt-32 pb-12 sm:pb-16 flex items-center overflow-hidden bg-[#0B0910]">
-      {/* Background Lighting & Glow Effects */}
-      <div className="absolute top-1/4 left-1/4 w-[320px] sm:w-[500px] h-[320px] sm:h-[500px] bg-[#6E3482]/20 rounded-full blur-[100px] sm:blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[350px] sm:w-[600px] h-[350px] sm:h-[600px] bg-[#49225B]/30 rounded-full blur-[110px] sm:blur-[160px] pointer-events-none" />
-      <div className="absolute top-10 right-1/3 w-48 sm:w-72 h-48 sm:h-72 bg-amber-500/10 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none" />
+    <section id="hero" className="relative min-h-screen pt-28 sm:pt-32 pb-12 sm:pb-16 flex items-center overflow-hidden bg-[#08070D]">
+
+      {/* ─── SUBTLE LUXURY AMBIENT BACKGROUND GLOWS ──────────────────────── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 overflow-hidden select-none">
+
+        {/* 1. Large, blurred purple glow around center-right (behind athlete image/card) */}
+        <div
+          className="absolute pointer-events-none filter blur-[80px] sm:blur-[110px] lg:blur-[130px] opacity-90 sm:opacity-95 animate-ambient-glow"
+          style={{
+            top: '45%',
+            left: '68%',
+            transform: 'translate(-50%, -50%)',
+            width: 'clamp(380px, 58vw, 850px)',
+            height: 'clamp(380px, 58vw, 850px)',
+            background: 'radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(110, 52, 130, 0.10) 40%, transparent 70%)',
+            borderRadius: '50%',
+          }}
+        />
+
+        {/* 2. Softer, subtle purple glow toward the left-center (behind hero heading) */}
+        <div
+          className="absolute pointer-events-none filter blur-[70px] sm:blur-[100px] lg:blur-[120px] opacity-80 sm:opacity-85 animate-ambient-glow-delayed"
+          style={{
+            top: '45%',
+            left: '32%',
+            transform: 'translate(-50%, -50%)',
+            width: 'clamp(320px, 48vw, 700px)',
+            height: 'clamp(320px, 48vw, 700px)',
+            background: 'radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, rgba(73, 34, 91, 0.05) 45%, transparent 70%)',
+            borderRadius: '50%',
+          }}
+        />
+
+        {/* 3. Subtle radial glow at the bottom-right */}
+        <div
+          className="absolute pointer-events-none filter blur-[90px] sm:blur-[130px] opacity-70"
+          style={{
+            bottom: '0%',
+            right: '0%',
+            width: 'clamp(300px, 42vw, 600px)',
+            height: 'clamp(300px, 42vw, 600px)',
+            background: 'radial-gradient(circle at 85% 85%, rgba(168, 85, 247, 0.10) 0%, rgba(73, 34, 91, 0.04) 50%, transparent 75%)',
+            borderRadius: '50%',
+          }}
+        />
+
+        {/* 4. Subtle dark-to-purple transition near the bottom/right edges */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse at 80% 90%, rgba(168, 85, 247, 0.04) 0%, transparent 60%), linear-gradient(to bottom, transparent 75%, #08070D 100%)',
+          }}
+        />
+
+        {/* 5. Responsive Logo Watermark behind heading and center-right */}
+        <div
+          className="absolute pointer-events-none transition-all duration-500 ease-out"
+          style={{
+            top: '50%',
+            left: 'clamp(36%, 46vw, 54%)',
+            transform: 'translate(-50%, -50%)',
+            width: 'clamp(480px, 72vw, 1150px)',
+            height: 'clamp(480px, 72vw, 1150px)',
+            maxWidth: '98vw',
+            maxHeight: '98vh',
+          }}
+        >
+          <div className="relative w-full h-full opacity-[0.06] sm:opacity-[0.08] lg:opacity-[0.09] filter drop-shadow-[0_0_40px_rgba(168,85,247,0.35)]">
+            <Image
+              src="/images/logo-watermark.png"
+              alt=""
+              fill
+              priority
+              className="object-contain object-center select-none pointer-events-none"
+              sizes="(max-width: 640px) 480px, (max-width: 1024px) 780px, 1150px"
+              draggable={false}
+            />
+          </div>
+        </div>
+
+      </div>
+      {/* ─── END AMBIENT BACKGROUND GLOWS ─────────────────────────────────── */}
 
       {/* Hero Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-10">
@@ -23,8 +97,8 @@ export const Hero: React.FC = () => {
           <div className="lg:col-span-7 space-y-6 sm:space-y-8 text-left">
 
             {/* Top Tagline Badge */}
-            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/5 border border-[#A56ABD]/30 backdrop-blur-md glow-purple-sm max-w-full">
-              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A56ABD] shrink-0" />
+            <div className="inline-flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/5 border border-[#A855F7]/30 backdrop-blur-md glow-purple-sm max-w-full">
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#A855F7] shrink-0" />
               <span className="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[#E7DBEF] truncate">
                 ABSOLUTE FITNESS • LUXURY ATHLETIC CLUB
               </span>
@@ -44,14 +118,14 @@ export const Hero: React.FC = () => {
 
             {/* CTA Buttons */}
             <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
-              <button
-                onClick={() => openAuth('signup', 'member')}
+              <a
+                href="#contact"
                 className="w-full sm:w-auto gradient-purple-btn px-6 sm:px-8 py-3.5 sm:py-4 text-xs sm:text-sm font-bold text-white rounded-full glow-purple transition-all flex items-center justify-center gap-2 group"
               >
                 <Dumbbell className="w-4 h-4 sm:w-5 sm:h-5 text-white group-hover:rotate-45 transition-transform" />
                 <span>Join Today</span>
                 <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </a>
 
               <a
                 href="#programs"
@@ -72,7 +146,7 @@ export const Hero: React.FC = () => {
               </div>
 
               <div className="glass-card p-2.5 sm:p-3.5 text-center flex flex-col items-center justify-center">
-                <div className="flex items-center gap-1 text-[#A56ABD] font-bold text-base sm:text-lg font-heading">
+                <div className="flex items-center gap-1 text-[#A855F7] font-bold text-base sm:text-lg font-heading">
                   <Dumbbell className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                   <span>100+</span>
                 </div>
@@ -101,13 +175,16 @@ export const Hero: React.FC = () => {
           {/* Right Side: Muscular Athlete Illustration & Ambient Backdrop */}
           <div className="lg:col-span-5 relative flex justify-center items-center mt-4 lg:mt-0">
 
+            {/* Ambient Purple Glow extending outward from behind the Athlete Card */}
+            <div className="absolute -inset-6 sm:-inset-10 rounded-full bg-[#A855F7]/15 blur-[60px] sm:blur-[90px] pointer-events-none animate-ambient-glow-delayed" />
+
             {/* Outer Glowing Circle Ring */}
-            <div className="absolute w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 rounded-full border border-[#A56ABD]/30 bg-gradient-to-tr from-[#6E3482]/20 to-transparent blur-sm animate-pulse" />
+            <div className="absolute w-64 sm:w-80 md:w-96 h-64 sm:h-80 md:h-96 rounded-full border border-[#A855F7]/30 bg-gradient-to-tr from-[#6E3482]/20 to-transparent blur-sm animate-pulse pointer-events-none" />
 
             {/* Card Frame for User Image */}
             <div className="relative w-full max-w-sm sm:max-w-md h-[360px] xs:h-[420px] sm:h-[480px] lg:h-[520px] rounded-3xl overflow-hidden border border-white/15 glass-card shadow-[0_20px_50px_rgba(73,34,91,0.6)] group">
               <Image
-                src="/images/hero-athlete.jpg"
+                src="/images/hero1.png"
                 alt="Absolute Fitness Bodybuilder"
                 fill
                 priority
@@ -116,7 +193,7 @@ export const Hero: React.FC = () => {
               />
 
               {/* Dark Gradient Overlay at bottom */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0910] via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08070D] via-transparent to-transparent opacity-80" />
 
               {/* Floating Badge overlay on image */}
               <div className="absolute bottom-3 left-3 right-3 sm:bottom-6 sm:left-6 sm:right-6 p-3 sm:p-4 glass-card border border-white/20 backdrop-blur-xl rounded-2xl flex items-center justify-between gap-2">
@@ -129,7 +206,7 @@ export const Hero: React.FC = () => {
                     <p className="text-[10px] sm:text-[11px] text-[#E7DBEF]/80 truncate">AI + Master Trainers Synergy</p>
                   </div>
                 </div>
-                <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-extrabold uppercase rounded-full bg-[#A56ABD] text-white shrink-0">
+                <span className="px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-extrabold uppercase rounded-full bg-[#A855F7] text-white shrink-0">
                   PRO
                 </span>
               </div>
@@ -142,4 +219,3 @@ export const Hero: React.FC = () => {
     </section>
   );
 };
-

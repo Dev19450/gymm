@@ -2,11 +2,11 @@
 
 @layer base {
   :root {
-    --background: #0B0910;
+    --background: #08070D;
     --foreground: #E7DBEF;
     --primary: #49225B;
     --secondary: #6E3482;
-    --accent: #A56ABD;
+    --accent: #A855F7;
     --light: #E7DBEF;
     --card: rgba(255, 255, 255, 0.06);
     --card-border: rgba(255, 255, 255, 0.12);
@@ -16,10 +16,11 @@
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+    background-color: #08070D;
   }
 
   body {
-    background-color: #0B0910;
+    background-color: #08070D;
     color: #E7DBEF;
     font-family: var(--font-inter), sans-serif;
     overflow-x: hidden;
@@ -51,49 +52,49 @@
 
 .glass-card-hover:hover {
   background: rgba(110, 52, 130, 0.18);
-  border-color: rgba(165, 106, 189, 0.4);
-  box-shadow: 0 10px 30px -10px rgba(165, 106, 189, 0.4);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.4);
   transform: translateY(-4px);
 }
 
 .glow-purple {
-  box-shadow: 0 0 25px rgba(165, 106, 189, 0.5);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.5);
 }
 
 .glow-purple-sm {
-  box-shadow: 0 0 15px rgba(165, 106, 189, 0.35);
+  box-shadow: 0 0 15px rgba(168, 85, 247, 0.35);
 }
 
 .glow-purple-lg {
-  box-shadow: 0 0 40px rgba(165, 106, 189, 0.65);
+  box-shadow: 0 0 40px rgba(168, 85, 247, 0.65);
 }
 
 .glow-text-purple {
-  text-shadow: 0 0 20px rgba(165, 106, 189, 0.7);
+  text-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
 }
 
 .gradient-purple {
-  background: linear-gradient(135deg, #49225B 0%, #6E3482 50%, #A56ABD 100%);
+  background: linear-gradient(135deg, #49225B 0%, #6E3482 50%, #A855F7 100%);
 }
 
 .gradient-purple-btn {
-  background: linear-gradient(135deg, #6E3482 0%, #A56ABD 100%);
+  background: linear-gradient(135deg, #6E3482 0%, #A855F7 100%);
   transition: all 0.3s ease;
 }
 
 .gradient-purple-btn:hover {
-  box-shadow: 0 0 25px rgba(165, 106, 189, 0.7);
+  box-shadow: 0 0 25px rgba(168, 85, 247, 0.7);
   transform: translateY(-2px);
 }
 
 .text-gradient-purple {
-  background: linear-gradient(135deg, #FFFFFF 0%, #E7DBEF 40%, #A56ABD 100%);
+  background: linear-gradient(135deg, #FFFFFF 0%, #E7DBEF 40%, #A855F7 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .text-gradient-accent {
-  background: linear-gradient(135deg, #A56ABD 0%, #E7DBEF 100%);
+  background: linear-gradient(135deg, #A855F7 0%, #E7DBEF 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -113,17 +114,59 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0910;
+  background: #08070D;
 }
 ::-webkit-scrollbar-thumb {
   background: #49225B;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #A56ABD;
+  background: #A855F7;
 }
 
-/* Keyframes & Animations */
+/* Ambient Background Glow Keyframes */
+@keyframes ambientShift {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.9;
+  }
+  33% {
+    transform: translate(-20px, 14px) scale(1.05);
+    opacity: 1;
+  }
+  66% {
+    transform: translate(16px, -18px) scale(0.96);
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.9;
+  }
+}
+
+@keyframes ambientShiftSecondary {
+  0% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(22px, -16px) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.8;
+  }
+}
+
+.animate-ambient-glow {
+  animation: ambientShift 20s ease-in-out infinite;
+}
+
+.animate-ambient-glow-delayed {
+  animation: ambientShiftSecondary 24s ease-in-out infinite;
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
@@ -136,4 +179,14 @@
 .animate-float-delayed {
   animation: float 4s ease-in-out 2s infinite;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ambient-glow,
+  .animate-ambient-glow-delayed,
+  .animate-float,
+  .animate-float-delayed {
+    animation: none !important;
+  }
+}
+
 

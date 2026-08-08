@@ -108,7 +108,7 @@ export const Trainers: React.FC = () => {
             Elite <span className="text-gradient-purple">Trainers</span>
           </h2>
           <p className="text-xs sm:text-sm md:text-base text-[#E7DBEF]/80 max-w-2xl mx-auto">
-            Work 1-on-1 with world-class coaches who have trained world champions and elite athletes.
+            Work 1-on-1 with world-class coaches who have trained champions and athletes.
           </p>
 
           {/* Mobile/Tablet Controls */}
@@ -213,11 +213,10 @@ export const Trainers: React.FC = () => {
             <button
               key={idx}
               onClick={() => scrollToIndex(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                activeSlide === idx 
-                  ? 'w-6 bg-[#A56ABD]' 
+              className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === idx
+                  ? 'w-6 bg-[#A56ABD]'
                   : 'w-1.5 bg-white/20 hover:bg-white/40'
-              }`}
+                }`}
               aria-label={`Go to coach ${idx + 1}`}
             />
           ))}

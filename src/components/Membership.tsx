@@ -1,14 +1,12 @@
 'use client';
 
 import React, { useState, useRef } from 'react';
-import { useAppStore } from '@/store/useAppStore';
 import { Check, Sparkles, Crown, Zap, ShieldCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export const Membership: React.FC = () => {
   const [billingCycle, setBillingCycle] = useState<'monthly' | 'yearly'>('monthly');
   const [activeSlide, setActiveSlide] = useState(0);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const { openAuth } = useAppStore();
 
   const plans = [
     {
@@ -116,21 +114,19 @@ export const Membership: React.FC = () => {
             <div className="inline-flex items-center p-1 bg-white/5 backdrop-blur-md rounded-full border border-white/10 max-w-full">
               <button
                 onClick={() => setBillingCycle('monthly')}
-                className={`px-3.5 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all ${
-                  billingCycle === 'monthly'
+                className={`px-3.5 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all ${billingCycle === 'monthly'
                     ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
                     : 'text-[#E7DBEF]/70 hover:text-white'
-                }`}
+                  }`}
               >
                 Monthly Billing
               </button>
               <button
                 onClick={() => setBillingCycle('yearly')}
-                className={`px-3.5 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all flex items-center gap-1 sm:gap-1.5 ${
-                  billingCycle === 'yearly'
+                className={`px-3.5 sm:px-5 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all flex items-center gap-1 sm:gap-1.5 ${billingCycle === 'yearly'
                     ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
                     : 'text-[#E7DBEF]/70 hover:text-white'
-                }`}
+                  }`}
               >
                 <span>Yearly Billing</span>
                 <span className="px-1.5 sm:px-2 py-0.5 text-[8px] sm:text-[9px] bg-emerald-500/20 text-emerald-300 font-extrabold rounded-full border border-emerald-500/30 shrink-0">
@@ -174,11 +170,10 @@ export const Membership: React.FC = () => {
             return (
               <div
                 key={plan.id}
-                className={`w-[86vw] max-w-[340px] md:w-[46vw] md:max-w-[380px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:shrink relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${
-                  plan.popular
+                className={`w-[86vw] max-w-[340px] md:w-[46vw] md:max-w-[380px] shrink-0 snap-center lg:w-auto lg:max-w-none lg:shrink relative rounded-3xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-300 ${plan.popular
                     ? 'bg-gradient-to-b from-[#6E3482]/40 via-[#49225B]/30 to-[#0B0910] border-2 border-[#A56ABD] glow-purple lg:scale-105 z-20 my-2 lg:my-0'
                     : 'glass-card-hover border border-white/15'
-                }`}
+                  }`}
               >
                 {/* Popular Badge */}
                 {plan.popular && (
@@ -219,16 +214,15 @@ export const Membership: React.FC = () => {
 
                 {/* Select Tier Button */}
                 <div className="pt-6 sm:pt-8 mt-4 border-t border-white/10">
-                  <button
-                    onClick={() => openAuth('signup', 'member')}
-                    className={`w-full py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${
-                      plan.popular
+                  <a
+                    href="#contact"
+                    className={`w-full py-3.5 sm:py-4 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider transition-all flex items-center justify-center gap-2 ${plan.popular
                         ? 'gradient-purple-btn text-white glow-purple'
                         : 'bg-white/10 hover:bg-white/20 text-white border border-white/15'
-                    }`}
+                      }`}
                   >
                     <span>Select {plan.name}</span>
-                  </button>
+                  </a>
                 </div>
               </div>
             );
@@ -241,11 +235,10 @@ export const Membership: React.FC = () => {
             <button
               key={idx}
               onClick={() => scrollToIndex(idx)}
-              className={`h-1.5 rounded-full transition-all duration-300 ${
-                activeSlide === idx 
-                  ? 'w-7 bg-[#A56ABD]' 
+              className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === idx
+                  ? 'w-7 bg-[#A56ABD]'
                   : 'w-2 bg-white/20 hover:bg-white/40'
-              }`}
+                }`}
               aria-label={`Go to plan ${idx + 1}`}
             />
           ))}
@@ -255,7 +248,7 @@ export const Membership: React.FC = () => {
         <div className="mt-12 sm:mt-16 text-center">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-white/5 border border-white/10 text-xs text-[#E7DBEF]/80">
             <ShieldCheck className="w-4 h-4 text-emerald-400" />
-            <span>30-Day Money-Back Satisfaction Guarantee • Pause or cancel anytime</span>
+            <span>30-Day Satisfaction Guarantee • Pause or cancel anytime</span>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Poppins, Inter } from "next/font/google";
 import "./globals.css";
+import { FixedJoinButton } from "@/components/FixedJoinButton";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -26,8 +27,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${poppins.variable} ${inter.variable} dark scroll-smooth`}>
-      <body className="font-sans bg-[#0B0910] text-[#E7DBEF] antialiased selection:bg-[#A56ABD] selection:text-white min-h-screen overflow-x-hidden">
+      <body className="font-sans bg-[#08070D] text-[#E7DBEF] antialiased selection:bg-[#A855F7] selection:text-white min-h-screen overflow-x-hidden relative">
         {children}
+        {/* Globally Fixed Join Now Button */}
+        <FixedJoinButton />
       </body>
     </html>
   );

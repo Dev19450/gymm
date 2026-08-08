@@ -12,7 +12,7 @@ export const About: React.FC = () => {
     {
       icon: Clock,
       title: '6AM-10PM Biometric Access',
-      desc: 'Train anytime on your terms with keyless facial & QR entry.',
+      desc: 'Train anytime on your terms with keyless facial Recognition entry.',
     },
     {
       icon: Zap,
@@ -21,13 +21,13 @@ export const About: React.FC = () => {
     },
     {
       icon: HeartPulse,
-      title: 'Recovery & Cryo Suite',
-      desc: 'Infrared saunas, cold plunge tubs, and Theragun recovery lounges.',
+      title: 'Recovery muscles',
+      desc: 'Stream Bath, Soreness Relief, and Active Recovery',
     },
     {
       icon: ShieldCheck,
       title: 'Private Executive Lockers',
-      desc: 'Spacious marble locker rooms with rainfall showers & luxury amenities.',
+      desc: 'Spacious locker rooms with rainfall showers & luxury amenities.',
     },
   ];
 
@@ -195,11 +195,10 @@ export const About: React.FC = () => {
               <button
                 key={idx}
                 onClick={() => scrollToIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeSlide === idx 
-                    ? 'w-6 bg-[#A56ABD]' 
-                    : 'w-1.5 bg-white/20 hover:bg-white/40'
-                }`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === idx
+                  ? 'w-6 bg-[#A56ABD]'
+                  : 'w-1.5 bg-white/20 hover:bg-white/40'
+                  }`}
                 aria-label={`Go to facility ${idx + 1}`}
               />
             ))}

@@ -45,7 +45,7 @@ export const Gallery: React.FC = () => {
       id: '3',
       category: 'Workout Area',
       title: 'Freeweight Dumbbell Bay (up to 150 lbs)',
-      image: "/images/gym/dumble.jpg",
+      image: "/images/power strength.jpeg",
     },
     {
       id: '4',
@@ -61,9 +61,9 @@ export const Gallery: React.FC = () => {
     },
     {
       id: '6',
-      category: 'Locker Room',
-      title: 'Executive Italian Marble Locker Suite',
-      image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1000&q=80',
+      category: 'Cardio Zone',
+      title: 'Performance Stationary Sprint Bikes',
+      image: "/images/gym/bicycle.jpg",
     },
     {
       id: '7',
@@ -73,9 +73,57 @@ export const Gallery: React.FC = () => {
     },
     {
       id: '8',
+      category: 'Locker Room',
+      title: 'Executive Italian Marble Locker Suite',
+      image: 'https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '9',
       category: 'Interior',
       title: 'Recovery Lounge & Infrared Sauna Pods',
-      image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1000&q=80',
+      image: 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '10',
+      category: 'Equipment',
+      title: 'Precision Dual Cable Crossover Station',
+      image: 'https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '11',
+      category: 'Strength Zone',
+      title: 'Heavy Barbell & Iron Deadlift Stage',
+      image: 'https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '12',
+      category: 'Workout Area',
+      title: 'Functional Sprint Turf & Kettlebell Zone',
+      image: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '13',
+      category: 'Cardio Zone',
+      title: 'Endurance Cardio Amphitheatre',
+      image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '14',
+      category: 'Group Classes',
+      title: 'Mindful Yoga & Athletic Flow Studio',
+      image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '15',
+      category: 'Workout Area',
+      title: 'Pro Dumbbell Bench Training Bay',
+      image: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+    },
+    {
+      id: '16',
+      category: 'Equipment',
+      title: 'Calibrated Olympic Discs & Barbell Rack',
+      image: 'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=1200&q=80',
     },
   ];
 
@@ -114,12 +162,12 @@ export const Gallery: React.FC = () => {
   };
 
   return (
-    <section id="gallery" className="py-16 sm:py-24 bg-[#0B0910] relative overflow-hidden">
+    <section id="gallery" className="py-16 sm:py-24 bg-[#08070D] relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto space-y-3 sm:space-y-4 mb-8 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/5 border border-[#A56ABD]/30 text-[10px] sm:text-xs font-bold text-[#A56ABD] uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/5 border border-[#A855F7]/30 text-[10px] sm:text-xs font-bold text-[#A855F7] uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Visual Experience</span>
           </div>
@@ -140,11 +188,10 @@ export const Gallery: React.FC = () => {
                   setActiveSlide(0);
                   if (scrollRef.current) scrollRef.current.scrollTo({ left: 0, behavior: 'smooth' });
                 }}
-                className={`px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all ${
-                  activeCategory === cat
-                    ? 'bg-[#A56ABD] text-white shadow-[0_0_15px_rgba(165,106,189,0.5)]'
-                    : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
-                }`}
+                className={`px-3 sm:px-4 py-1.5 sm:py-2 text-[11px] sm:text-xs font-bold rounded-full transition-all ${activeCategory === cat
+                  ? 'bg-[#A855F7] text-white shadow-[0_0_15px_rgba(168,85,247,0.5)]'
+                  : 'bg-white/5 text-[#E7DBEF]/70 hover:bg-white/10'
+                  }`}
               >
                 {cat}
               </button>
@@ -160,20 +207,20 @@ export const Gallery: React.FC = () => {
                 className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
                 aria-label="Previous Photo"
               >
-                <ChevronLeft className="w-4 h-4 text-[#A56ABD]" />
+                <ChevronLeft className="w-4 h-4 text-[#A855F7]" />
               </button>
               <button
                 onClick={scrollNext}
                 className="p-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 text-white active:scale-95 transition-all"
                 aria-label="Next Photo"
               >
-                <ChevronRight className="w-4 h-4 text-[#A56ABD]" />
+                <ChevronRight className="w-4 h-4 text-[#A855F7]" />
               </button>
             </div>
           </div>
         </div>
 
-        {/* Gallery Grid: Responsive Carousel on Mobile/Tablet (< 1024px), Desktop Unchanged (>= 1024px) */}
+        {/* Gallery Grid: Responsive Carousel on Mobile/Tablet (< 1024px), Desktop Grid (>= 1024px) */}
         <div
           ref={scrollRef}
           onScroll={handleScroll}
@@ -192,14 +239,14 @@ export const Gallery: React.FC = () => {
                 className="object-cover group-hover:scale-110 transition-transform duration-700"
                 sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 25vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B0910] via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08070D] via-transparent to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
 
-              <div className="absolute top-3 right-3 p-2 rounded-full bg-[#0B0910]/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
+              <div className="absolute top-3 right-3 p-2 rounded-full bg-[#08070D]/80 text-white opacity-0 group-hover:opacity-100 transition-opacity">
                 <Maximize2 className="w-4 h-4" />
               </div>
 
               <div className="absolute bottom-3.5 left-3.5 right-3.5 sm:bottom-4 sm:left-4 sm:right-4">
-                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase text-[#A56ABD] tracking-wider block">
+                <span className="text-[9px] sm:text-[10px] font-extrabold uppercase text-[#A855F7] tracking-wider block">
                   {item.category}
                 </span>
                 <h4 className="font-heading font-bold text-xs sm:text-sm text-white line-clamp-1">
@@ -217,11 +264,10 @@ export const Gallery: React.FC = () => {
               <button
                 key={idx}
                 onClick={() => scrollToIndex(idx)}
-                className={`h-1.5 rounded-full transition-all duration-300 ${
-                  activeSlide === idx 
-                    ? 'w-6 bg-[#A56ABD]' 
-                    : 'w-1.5 bg-white/20 hover:bg-white/40'
-                }`}
+                className={`h-1.5 rounded-full transition-all duration-300 ${activeSlide === idx
+                  ? 'w-6 bg-[#A855F7]'
+                  : 'w-1.5 bg-white/20 hover:bg-white/40'
+                  }`}
                 aria-label={`Go to photo ${idx + 1}`}
               />
             ))}
@@ -233,7 +279,7 @@ export const Gallery: React.FC = () => {
       {/* Lightbox Modal */}
       {lightboxImage && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md">
-          <div className="relative max-w-4xl w-full bg-[#0B0910] border border-white/20 rounded-3xl overflow-hidden shadow-2xl">
+          <div className="relative max-w-4xl w-full bg-[#08070D] border border-white/20 rounded-3xl overflow-hidden shadow-2xl">
             <button
               onClick={() => setLightboxImage(null)}
               className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white z-10"
@@ -254,7 +300,7 @@ export const Gallery: React.FC = () => {
 
             <div className="p-4 sm:p-6 bg-white/5 border-t border-white/10 flex items-center justify-between">
               <div>
-                <span className="text-[10px] sm:text-xs font-bold uppercase text-[#A56ABD] tracking-wider block">
+                <span className="text-[10px] sm:text-xs font-bold uppercase text-[#A855F7] tracking-wider block">
                   {lightboxImage.category}
                 </span>
                 <h3 className="font-heading font-bold text-sm sm:text-lg text-white">
