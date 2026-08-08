@@ -29,7 +29,7 @@ export const Trainers: React.FC = () => {
       experience: '10+ Years Exp.',
       specialization: 'Pro Bodybuilding & Powerlifting',
       certificates: ['IFBB Pro Card', 'CSCS Certified', 'Precision Nutrition L2'],
-      image: "/images/yashh.jpeg",
+      image: "/images/yashh.jpg",
       instagram: '@yash.kanojiya',
     },
     {
